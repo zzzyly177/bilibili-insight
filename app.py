@@ -6,17 +6,37 @@ Streamlit 看板：B站内容生态与UP主商业价值分析
 """
 from __future__ import annotations
 
-import sys
+import os
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 
-sys.path.insert(0, str(Path(__file__).parent / "src"))
+# ---- 中文字体设置（跨平台，失败不阻断应用）----
+def _setup_chinese_font() -> None:
+    from matplotlib import font_manager as _fm
+    _candidates = [
+        (str(Path(__file__).parent / "fonts" / "NotoSansSC-Regular.otf"), "Noto Sans CJK SC"),
+        ("C:/Windows/Fonts/simhei.ttf", "SimHei"),
+        ("C:/Windows/Fonts/msyh.ttc", "Microsoft YaHei"),
+    ]
+    for _path, _name in _candidates:
+        if not os.path.exists(_path):
+            continue
+        try:
+            _fm.fontManager.addfont(_path)
+            _fm.findfont(_name, fallback_to_default=False)
+            plt.rcParams["font.family"] = _name
+            break
+        except Exception:
+            continue
+    plt.rcParams["axes.unicode_minus"] = False
 
-from fonts import setup_chinese_font  # noqa: E402
-setup_chinese_font()
+try:
+    _setup_chinese_font()
+except Exception:
+    pass  # 字体加载失败时静默降级，不影响看板主体运行
 
 SEG_COLORS = {"头部高价值": "#2f6fed", "流量大户": "#f0a030",
               "垂类黑马": "#2fbf6f", "长尾": "#b0b4bc"}
