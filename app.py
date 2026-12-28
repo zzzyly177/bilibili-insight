@@ -15,7 +15,13 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
-plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "SimSun"]
+from matplotlib import font_manager as _fm
+for _p in ["C:/Windows/Fonts/simhei.ttf", "C:/Windows/Fonts/simsun.ttc"]:
+    try:
+        _fm.fontManager.addfont(_p)
+    except Exception:
+        pass
+plt.rcParams["font.family"] = "SimHei"
 plt.rcParams["axes.unicode_minus"] = False
 
 SEG_COLORS = {"头部高价值": "#2f6fed", "流量大户": "#f0a030",

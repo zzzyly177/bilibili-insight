@@ -16,8 +16,15 @@ BASE = Path(__file__).resolve().parent.parent
 OUT_DIR = BASE / "outputs"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# 中文字体
-plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "SimSun"]
+# 中文字体：显式注册 SimHei（单 .ttf，matplotlib 渲染最稳），
+# 避免 Microsoft YaHei 的 .ttc 集合字体导致轴标签/标题空白
+from matplotlib import font_manager as _fm
+for _p in ["C:/Windows/Fonts/simhei.ttf", "C:/Windows/Fonts/simsun.ttc"]:
+    try:
+        _fm.fontManager.addfont(_p)
+    except Exception:
+        pass
+plt.rcParams["font.family"] = "SimHei"
 plt.rcParams["axes.unicode_minus"] = False
 plt.rcParams["figure.dpi"] = 110
 
